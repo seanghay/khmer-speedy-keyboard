@@ -56,9 +56,3 @@ python scripts/keylayout.py
 python scripts/klc.py
 python scripts/compare.py
 ```
-
-## How it works
-
-Each key has an effort score: home-row keys are easiest, and Shift adds extra. Typing two characters in a row with the same finger costs extra, and switching hands costs nothing. The search starts from a random layout and keeps swapping characters, keeping swaps that lower the total effort for the whole text.
-
-The effort scores are educated guesses, not measured on real Khmer typists.
