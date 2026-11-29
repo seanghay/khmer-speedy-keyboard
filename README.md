@@ -25,7 +25,7 @@ It was built from 2.65 billion characters of Khmer text. Common characters go on
   <img alt="NiDA+ layout" src="images/nida-plus-light.png">
 </picture>
 
-Open `index.html` to see the layouts and try typing.
+Try it and download: **https://seanghay.github.io/khmer-speedy-keyboard/**
 
 ## Install on macOS
 

@@ -4,212 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khmer Speedy Keyboard</title>
+<meta name="description" content="Yet another controversial keyboard layout for Khmer. A third less typing effort than NiDA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#101012);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--key:light-dark(#ffffff,#1c1c1e);--tray:light-dark(#e3e3e8,#2c2c2f);--sh:light-dark(rgba(0,0,0,.16),rgba(0,0,0,.7));--acc:light-dark(#e85d00,#ff8a3d);--acct:light-dark(#ffeadb,#3d2413);--line:light-dark(#d2d2d7,#3a3a3d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#0e0e10);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--key:light-dark(#fff,#1c1c1e);--tray:light-dark(#e3e3e8,#2c2c2f);--sh:light-dark(rgba(0,0,0,.16),rgba(0,0,0,.7));--acc:light-dark(#e85d00,#ff8a3d);--line:light-dark(#d2d2d7,#3a3a3d)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Google Sans","Noto Sans Khmer",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.band{padding-block:clamp(72px,10vw,140px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));text-align:center}
-.alt{background:var(--alt)}
-.dark{--bg:#000;--alt:#000;--ink:#f5f5f7;--mut:#a1a1a6;--key:#1c1c1e;--tray:#2c2c2f;--sh:rgba(0,0,0,.8);--acc:#ff8a3d;--acct:#3d2413;--line:#3a3a3d;color-scheme:dark;background:#000;color:var(--ink)}
-h1{font-size:clamp(44px,7.4vw,88px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0 auto}
-h2{font-size:clamp(34px,5.4vw,64px);line-height:1.06;letter-spacing:-.03em;font-weight:600;margin:0 auto;max-width:14em}
-.sub{font-size:clamp(19px,2.1vw,25px);line-height:1.35;color:var(--mut);max-width:32em;margin:18px auto 0;letter-spacing:-.01em}
-.kh{font-family:"Google Sans","Noto Sans Khmer",sans-serif}
-.kbw{max-width:1080px;margin:clamp(44px,6vw,80px) auto 0}
-.kb{background:var(--tray);border-radius:clamp(10px,2vw,26px);padding:clamp(5px,1.1vw,14px);display:flex;flex-direction:column;gap:clamp(3px,.5vw,7px);box-shadow:0 50px 90px -50px rgba(0,0,0,.45)}
-.row{display:flex;gap:clamp(3px,.5vw,7px)}
-.k{flex:1 1 0;aspect-ratio:1;border-radius:clamp(4px,.7vw,10px);background:var(--key);box-shadow:0 1px 0 var(--sh),0 0 0 .5px var(--sh);border:0;color:var(--ink);display:grid;place-items:center;padding:0;font:400 clamp(14px,2.3vw,29px)/1 "Google Sans","Noto Sans Khmer",sans-serif;transition:background .15s,color .15s,transform .08s;user-select:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Google Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+.hero{text-align:center;padding:clamp(72px,11vw,140px) 0 clamp(40px,6vw,72px)}
+h1{font-size:clamp(42px,7vw,84px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0}
+.tag{font-size:clamp(19px,2.2vw,25px);color:var(--mut);margin:16px auto 0;max-width:30em}
+.dl{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 17px/1 "Google Sans",sans-serif;text-decoration:none;color:#fff;background:#1d1d1f;padding:16px 26px;border-radius:999px;transition:transform .1s}
+:root .btn{background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#000)}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.note{font:400 13px/1.4 "Geist Mono",ui-monospace,monospace;color:var(--mut);margin-top:16px}
+.stats{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);flex-wrap:wrap;margin-top:56px}
+.stats div{text-align:center}
+.stats b{display:block;font:500 clamp(30px,4vw,44px)/1 "Geist Mono",monospace;letter-spacing:-.04em;color:var(--acc)}
+.stats span{font-size:15px;color:var(--mut)}
+.demo{background:var(--alt);padding:clamp(48px,7vw,96px) 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;margin:0;font-weight:600}
+.seg{display:inline-flex;background:var(--key);border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{font:500 14px/1 "Google Sans",sans-serif;border:0;background:none;color:var(--mut);padding:10px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:110px;font:400 clamp(22px,2.6vw,28px)/1.5 "Google Sans",sans-serif;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--key);color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.hint{font-size:14px;color:var(--mut);margin:10px 0 22px}
+.kb{background:var(--tray);border-radius:clamp(10px,2vw,22px);padding:clamp(5px,1vw,12px);display:flex;flex-direction:column;gap:clamp(3px,.5vw,6px)}
+.row{display:flex;gap:clamp(3px,.5vw,6px)}
+.k{position:relative;flex:1 1 0;aspect-ratio:1;border:0;border-radius:clamp(4px,.7vw,9px);background:var(--key);box-shadow:0 1px 0 var(--sh),0 0 0 .5px var(--sh);color:var(--ink);display:grid;place-items:center;padding:0;font:400 clamp(14px,2.2vw,26px)/1 "Google Sans",sans-serif;cursor:pointer;transition:background .12s,transform .06s}
 .k.w{aspect-ratio:auto}
-.k{position:relative}
-.k .h.r{left:auto;right:11%;color:var(--acc);opacity:.8}
-.k .h{position:absolute;left:11%;top:7%;font-size:clamp(8px,1.05vw,14px);line-height:1;color:currentColor;opacity:.5;font-weight:400}
-.row:last-child .k{height:clamp(22px,4.4vw,60px)}
-.k.fn{color:var(--mut);font:400 clamp(13px,1.3vw,17px)/1 "Google Sans",system-ui,sans-serif}
-.k.v{background:var(--acct);color:var(--acc);font-weight:500}
-.k.dim{color:var(--mut)}
-.live .k{cursor:pointer}
-.live .k:hover{filter:brightness(1.25)}
-.live .k.fn{cursor:default}
-.live .k.tog{cursor:pointer}
+.row:last-child .k{height:clamp(22px,4.2vw,52px)}
+.k.fn{color:var(--mut);font-size:clamp(12px,1.2vw,15px);cursor:default}
+.k.tog{cursor:pointer}
 .k.on{background:var(--ink);color:var(--bg)}
 .k.hit{background:var(--acc);color:#fff;transform:translateY(1px)}
-.k:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.cap{font-size:15px;color:var(--mut);margin-top:22px}
-.big{font-size:clamp(96px,19vw,240px);line-height:.9;letter-spacing:-.05em;font-weight:600;color:var(--acc);margin:clamp(24px,4vw,48px) 0 8px;white-space:nowrap}
-.bigl{font-size:clamp(17px,1.8vw,21px);color:var(--mut)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,4vw,64px);max-width:1080px;margin:clamp(56px,7vw,96px) auto 0;text-align:left}
-.stats b{display:block;font-size:clamp(44px,5.6vw,72px);line-height:1;letter-spacing:-.04em;font-weight:600}
-.stats p{margin:12px 0 0;font-size:18px;line-height:1.4;color:var(--mut)}
-.stats p em{font-style:normal;color:var(--ink);font-weight:500}
-.chips{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:24px;font-size:16px;color:var(--mut)}
-.chips i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
-.seg{display:inline-flex;background:#1c1c1e;border-radius:999px;padding:4px;margin-top:32px}
-.seg button{font:500 15px/1 "Google Sans",system-ui,sans-serif;border:0;background:none;color:#a1a1a6;padding:11px 20px;border-radius:999px;cursor:pointer;min-height:40px}
-.seg button[aria-pressed=true]{background:#f5f5f7;color:#000}
-.seg button:focus-visible{outline:2px solid var(--acc)}
-textarea{display:block;width:100%;max-width:1080px;margin:28px auto 0;min-height:132px;font:400 clamp(22px,2.6vw,30px)/1.5 "Google Sans","Noto Sans Khmer",sans-serif;padding:20px 24px;border-radius:18px;border:1px solid #3a3a3d;background:#111113;color:#f5f5f7;resize:vertical;text-align:left}
-textarea:focus{outline:2px solid var(--acc);border-color:transparent}
-.acts{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center}
-.btn{font:500 15px/1 "Google Sans",system-ui,sans-serif;border:0;background:#2c2c2f;color:#f5f5f7;border-radius:999px;padding:12px 20px;cursor:pointer;min-height:42px}
-.btn:hover{background:#3a3a3d}
-.note{font-size:14px;color:#a1a1a6}
-details{max-width:760px;margin:0 auto;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:22px 0;font-size:21px;font-weight:500;list-style:none;display:flex;justify-content:space-between}
-summary::after{content:"+";color:var(--mut);font-weight:400}
-details[open] summary::after{content:"−"}
-details ul{margin:0 0 24px;padding-left:20px;color:var(--mut);font-size:16px}
-details li{margin-bottom:10px}
-details li b{color:var(--ink);font-weight:500}
-.foot{padding-block:48px 64px}
-.mv{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;max-width:1080px;margin:28px auto 0}
-.mv span{background:var(--key);border-radius:999px;padding:8px 16px;font-size:16px;box-shadow:0 0 0 1px var(--line);white-space:nowrap}
-.mv b{color:var(--acc);font-weight:500;margin-right:8px}
-.tc{max-width:760px;margin:clamp(48px,6vw,80px) auto 0;text-align:left}
-.tc h3{font-size:21px;font-weight:500;margin:0 0 6px;letter-spacing:-.01em}
-.tc p{margin:0 0 18px;color:var(--mut);font-size:16px}
-.tr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:14px;align-items:center;font-size:15px;padding:5px 0}
-.tr .bar{height:14px;border-radius:7px;background:light-dark(#d2d2d7,#3a3a3d)}
-.tr.on .bar{background:var(--acc)}
-.tr.on{font-weight:500}
-.tr .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
-.tr.on .val{color:var(--ink)}
-@media(max-width:600px){.tr{grid-template-columns:6.5em minmax(0,1fr) 3em;font-size:14px}}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr);text-align:center}.stats p{max-width:22em;margin-inline:auto}}
-@media(prefers-reduced-motion:reduce){.k{transition:none}}
+.k .h{position:absolute;left:10%;top:7%;font-size:clamp(8px,1vw,13px);opacity:.5}
+.k .r{position:absolute;right:10%;top:7%;font-size:clamp(8px,1vw,13px);color:var(--acc)}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);padding-block:clamp(48px,7vw,96px)}
+.install h3{font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:10px;font-weight:600}
+.install h3 svg{width:22px;height:22px;fill:currentColor}
+.install ol{margin:0;padding-left:20px;color:var(--mut)}
+.install li{margin-bottom:6px}
+.install a{color:var(--acc)}
+.install code{font:400 14px "Geist Mono",monospace;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+footer svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:700px){.install{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<section class="band">
+<header class="wrap hero">
   <h1>Khmer Speedy Keyboard</h1>
-  <p class="sub">Yet another controversial keyboard layout for Khmer. Fitted to 2.65 billion characters of real Khmer text: a third less effort than NiDA, and Shift on just 7% of keystrokes.</p>
-  <div class="kbw"><div class="kb" id="kb1" role="img" aria-label="The proposed Khmer layout, base layer"></div></div>
-  <p class="cap">Large: base. Top left: Shift. Top right, in orange: Option / AltGr, used only for the six rarest letters.</p>
+  <p class="tag">Yet another controversial keyboard layout for Khmer.</p>
+  <div class="dl">
+    <a class="btn" href="downloads/Khmer-Speedy-macOS.zip"><svg viewBox="0 0 24 24"><path d="M11.6734 7.22198C10.7974 7.22198 9.44138 6.22598 8.01338 6.26198C6.12938 6.28598 4.40138 7.35397 3.42938 9.04597C1.47338 12.442 2.92538 17.458 4.83338 20.218C5.76938 21.562 6.87338 23.074 8.33738 23.026C9.74138 22.966 10.2694 22.114 11.9734 22.114C13.6654 22.114 14.1454 23.026 15.6334 22.99C17.1454 22.966 18.1054 21.622 19.0294 20.266C20.0974 18.706 20.5414 17.194 20.5654 17.11C20.5294 17.098 17.6254 15.982 17.5894 12.622C17.5654 9.81397 19.8814 8.46998 19.9894 8.40998C18.6694 6.47798 16.6414 6.26198 15.9334 6.21398C14.0854 6.06998 12.5374 7.22198 11.6734 7.22198ZM14.7934 4.38998C15.5734 3.45398 16.0894 2.14598 15.9454 0.849976C14.8294 0.897976 13.4854 1.59398 12.6814 2.52998C11.9614 3.35798 11.3374 4.68998 11.5054 5.96198C12.7414 6.05798 14.0134 5.32598 14.7934 4.38998Z"/></svg>Download for macOS</a>
+    <a class="btn" href="downloads/Khmer-Speedy-Windows.zip"><svg viewBox="0 0 24 24"><path d="M3.00098 5.47902L10.3778 4.4625V11.5902H3.00098V5.47902ZM3.00098 18.521L10.3778 19.5375V12.4982H3.00098V18.521ZM11.1894 19.646L21.001 21V12.4982H11.1894V19.646ZM11.1894 4.35402V11.5902H21.001V3L11.1894 4.35402Z"/></svg>Download for Windows</a>
+  </div>
+  <p class="note">Includes Speedy and NiDA+ · free · open source</p>
+  <div class="stats">
+    <div><b>−33%</b><span>typing effort vs NiDA</span></div>
+    <div><b>7%</b><span>keystrokes use Shift</span></div>
+    <div><b>56%</b><span>on the home row</span></div>
+  </div>
+</header>
+
+<section class="demo">
+  <div class="wrap">
+    <div class="bar">
+      <h2>Try it</h2>
+      <div class="seg" role="group" aria-label="Layout"><button data-lay="speedy" aria-pressed="true">Speedy</button><button data-lay="nidaplus" aria-pressed="false">NiDA+</button></div>
+    </div>
+    <textarea id="ta" spellcheck="false" placeholder="វាយនៅទីនេះ…" aria-label="Typing test"></textarea>
+    <p class="hint">Type on your keyboard. Hold Shift for the second layer, Option or Alt for rare letters. On a phone, tap the keys.</p>
+    <div class="kb" id="kb"></div>
+  </div>
 </section>
 
-<section class="band alt">
-  <h2>One third less effort.</h2>
-  <div class="big" id="bigN">−32%</div>
-  <div class="bigl" id="bigL">typing cost per character, compared with NiDA</div>
-  <div class="stats" id="stats"></div>
+<section class="wrap install">
+  <div>
+    <h3><svg viewBox="0 0 24 24"><path d="M11.6734 7.22198C10.7974 7.22198 9.44138 6.22598 8.01338 6.26198C6.12938 6.28598 4.40138 7.35397 3.42938 9.04597C1.47338 12.442 2.92538 17.458 4.83338 20.218C5.76938 21.562 6.87338 23.074 8.33738 23.026C9.74138 22.966 10.2694 22.114 11.9734 22.114C13.6654 22.114 14.1454 23.026 15.6334 22.99C17.1454 22.966 18.1054 21.622 19.0294 20.266C20.0974 18.706 20.5414 17.194 20.5654 17.11C20.5294 17.098 17.6254 15.982 17.5894 12.622C17.5654 9.81397 19.8814 8.46998 19.9894 8.40998C18.6694 6.47798 16.6414 6.26198 15.9334 6.21398C14.0854 6.06998 12.5374 7.22198 11.6734 7.22198ZM14.7934 4.38998C15.5734 3.45398 16.0894 2.14598 15.9454 0.849976C14.8294 0.897976 13.4854 1.59398 12.6814 2.52998C11.9614 3.35798 11.3374 4.68998 11.5054 5.96198C12.7414 6.05798 14.0134 5.32598 14.7934 4.38998Z"/></svg>macOS</h3>
+    <ol>
+      <li>Unzip and copy the files to <code>~/Library/Keyboard Layouts/</code>.</li>
+      <li>Log out and back in.</li>
+      <li>System Settings → Keyboard → Input Sources → + → Khmer Speedy.</li>
+    </ol>
+  </div>
+  <div>
+    <h3><svg viewBox="0 0 24 24"><path d="M3.00098 5.47902L10.3778 4.4625V11.5902H3.00098V5.47902ZM3.00098 18.521L10.3778 19.5375V12.4982H3.00098V18.521ZM11.1894 19.646L21.001 21V12.4982H11.1894V19.646ZM11.1894 4.35402V11.5902H21.001V3L11.1894 4.35402Z"/></svg>Windows</h3>
+    <ol>
+      <li>Install <a href="https://www.microsoft.com/en-us/download/details.aspx?id=102134">Microsoft Keyboard Layout Creator</a>.</li>
+      <li>Open a <code>.klc</code> file and choose Project → Build DLL and Setup Package.</li>
+      <li>Run <code>setup.exe</code>, then add the keyboard under Khmer.</li>
+    </ol>
+  </div>
 </section>
 
-<section class="band">
-  <h2>Vowels on the left. Consonants on the right.</h2>
-  <p class="sub">Coeng, vowels and signs sit under the left hand, and most consonants under the right. So most syllables switch hands with every keystroke: <span class="kh">ក្រ</span> is <b>l</b>, <b>f</b>, <b>k</b>.</p>
-  <div class="kbw"><div class="kb" id="kb2" role="img" aria-label="The proposed layout coloured by letter class"></div></div>
-  <div class="chips"><span><i style="background:var(--acc)"></i>Vowels, coeng and signs</span><span><i style="background:var(--key);box-shadow:0 0 0 1px var(--line)"></i>Consonants</span></div>
-</section>
+<footer class="wrap">
+  <span>Built from 2.65 billion characters of Khmer text.</span>
+  <a href="https://github.com/seanghay/khmer-speedy-keyboard"><svg viewBox="0 0 24 24"><path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"/></svg>Source on GitHub</a>
+</footer>
 
-<section class="band alt">
-  <h2>Or keep NiDA, and move eight keys.</h2>
-  <p class="sub">NiDA+ only swaps whole keys, so pairs like ន/ណ stay together. Coeng, Shift and every other key stay where NiDA typists expect them. Effort falls <span id="npc">15%</span>, and same-finger pairs halve.</p>
-  <div class="kbw"><div class="kb" id="kb4" role="img" aria-label="NiDA+ layout with the eight moved keys highlighted"></div></div>
-  <div class="mv" id="mv"></div>
-  <div class="tc" id="tc"></div>
-</section>
-
-<section class="band dark">
-  <h2>Try it.</h2>
-  <p class="sub">Type on your own keyboard. Hold Shift to see the second layer, or Option for the six rarest letters. On a phone, tap the keys.</p>
-  <div class="seg" role="group" aria-label="Layout"><button data-lay="new" aria-pressed="true">Speedy</button><button data-lay="nidap" aria-pressed="false">NiDA+</button><button data-lay="nida" aria-pressed="false">NiDA</button></div>
-  <textarea id="ta" spellcheck="false" aria-label="Typing test" placeholder="វាយនៅទីនេះ…"></textarea>
-  <div class="acts"><button class="btn" id="clr">Clear</button><button class="btn" id="cp">Copy</button><span class="note" id="cpm"></span></div>
-  <div class="kbw" style="margin-top:40px"><div class="kb live" id="kb3"></div></div>
-</section>
-
-<section class="band alt foot">
-  <details>
-    <summary>How it was built</summary>
-    <ul>
-      <li><b>Corpus.</b> All 14.8 million lines of <code>khmer-text-crawler/train.txt</code>: 2.65 billion characters, 91% of them Khmer. Coeng ្ is the most common character, at 8.8%.</li>
-      <li><b>What was placed.</b> The 76 Khmer letters, vowels, signs and punctuation marks that occur at least 10,000 times each, plus the ten Khmer digits, on two layers only. Digits stay in order on the number row. The search tried them on Base and on Shift, and Shift scored better: digits make up just 1.3% of the text, less than the letters that now take their keys. The six rarest letters (ឮ ឪ ឭ ៘ ឫ ឦ, 0.014% of the text together) sit on Option / AltGr. That frees Shift for 14 ASCII marks: <code>- ( ) / % , . ? : ! " * & +</code>, with <code>?</code> on Shift + <code>/</code> and <code>"</code> on Shift + <code>'</code> as on QWERTY.</li>
-      <li><b>Cost.</b> Effort per key uses a Carpalx-style grid: home-row index 1.0, far corner 5.5. Shift adds 3, so only rare characters end up there. Pairs typed with the same finger cost +3 each, and pairs typed with the same hand +0.5. NiDA was scored on the same model, with its AltGr layer at +5.</li>
-      <li><b>Search.</b> Simulated annealing: 14 runs of 400,000 swaps each, seven with digits on Base and seven with digits on Shift. The best four finished within 0.4% of one another.</li>
-      <li><b>NiDA+.</b> The same search, but starting from NiDA. It may only swap whole keys (Base and Shift together) or flip a key's two layers, under a budget on how many keys change. Each budget got three runs. NiDA's two-character keys move with their key.</li>
-      <li><b>Limits.</b> The effort weights are assumptions, not measurements of real typists. NiDA's two-character keys (ុំ ាំ េះ ុះ) weren't modelled. How easy the layout is to learn wasn't scored.</li>
-    </ul>
-  </details>
-</section>
-
-<script type="application/json" id="data">{"chars": ["្", "ា", "ន", "រ", "ក", "ប", "ម", "ស", "ង", "ត", "ល", "ិ", "់", "ុ", "យ", "ទ", "ព", "ដ", "ំ", "ជ", "ច", "ី", "េ", "ោ", "វ", "ើ", "គ", "ែ", "អ", "ូ", "ះ", "ណ", "ួ", "ខ", "ថ", "ធ", "ញ", "ហ", "ភ", "ៅ", "ឹ", "។", "ផ", "៉", "ៃ", "័", "ឆ", "ឋ", "ៀ", "៊", "ឡ", "៍", "ឺ", "ៈ", "៏", "ឈ", "ឱ", "ឌ", "ឃ", "៖", "ឲ", "ឿ", "ឧ", "៌", "ឯ", "ៗ", "៕", "ឬ", "ឍ", "ឥ", "ឪ", "ឫ", "ឮ", "ឭ", "ឦ", "៘", "០", "១", "២", "៣", "៤", "៥", "៦", "៧", "៨", "៩"], "freq": [0.08824169506810321, 0.08393830569911509, 0.06345269172483875, 0.05736090522537327, 0.049760514812285, 0.04099603995333292, 0.035851230793402716, 0.035743469183012334, 0.03279434035710077, 0.032175686058187616, 0.02841188760011869, 0.022827069997632586, 0.020834423889044447, 0.01973904440136828, 0.019684158803294962, 0.01908777799812248, 0.01895865086174939, 0.017427535623813568, 0.01729614868410289, 0.01679789611243988, 0.01667954938997891, 0.01664343134920566, 0.016014838952990777, 0.012437571921193456, 0.01233944327478369, 0.01228248656880952, 0.011560051844190984, 0.011265987141394469, 0.010988734087180659, 0.0108086228476615, 0.009211206557080048, 0.008557892994150756, 0.008496091728965937, 0.008101423868266478, 0.00802726532292685, 0.00767618569521398, 0.007316128376295346, 0.006870736952538621, 0.006456224277658447, 0.006267509434604612, 0.004906745298915179, 0.00489205141596713, 0.004706906921800581, 0.004366834390264095, 0.0038195168760457522, 0.0029303455784001242, 0.002858748253616507, 0.002772857972075376, 0.002666903626294648, 0.0025225656557988966, 0.0023517409569093093, 0.0020171843604699946, 0.0016342804421953772, 0.0013689655743326765, 0.0012847248294868964, 0.0012646739780568744, 0.0012444695277155457, 0.0011846497710666446, 0.0010349110646572033, 0.000992115600245102, 0.0009879903133556773, 0.0008299812139530245, 0.000744080609904413, 0.0007090059681872723, 0.0006510537595917059, 0.0006296324920686003, 0.0005316611606728324, 0.00038200544722353255, 0.0002768661666334487, 0.00026010365318634917, 5.1041496287659245e-05, 3.984653047513099e-05, 1.9820453063061768e-05, 9.044993954532656e-06, 8.535474985305354e-06, 7.829002573354044e-06, 0.002636043870831861, 0.0025172920931773642, 0.0030801561294616286, 0.0011325223469920585, 0.0008454476333608984, 0.0009636952597500577, 0.0006156227849163455, 0.0005864208241548935, 0.0005601752295357976, 0.0007220775658597179], "new": {"f": {"0": "្", "1": "ើ"}, "d": {"0": "ា", "1": "ៃ"}, "j": {"0": "ន", "1": "ធ"}, "k": {"0": "រ", "1": "ភ"}, "l": {"0": "ក", "1": "ផ"}, "a": {"0": "ប", "1": "ៀ"}, "i": {"0": "ម", "1": "ឋ"}, ";": {"0": "ស", "1": "ឱ"}, "s": {"0": "ង", "1": "ឹ"}, "m": {"0": "ត", "1": "ឃ"}, "h": {"0": "ល", "1": "ឌ"}, "v": {"0": "ិ", "1": "៍"}, "g": {"0": "់", "1": "ឺ"}, "e": {"0": "ុ", "1": "៏"}, "w": {"0": "យ", "1": "ៈ"}, "u": {"0": "ទ", "2": "ឪ", "1": "&"}, "o": {"0": "ព", "1": "ៗ"}, "p": {"0": "ដ", "2": "ឭ", "1": "*"}, "r": {"0": "ំ", "1": "ឿ"}, ".": {"0": "ជ", "2": "ឦ", "1": "."}, "n": {"0": "ច", "1": "៕"}, "c": {"0": "ី", "1": "ឧ"}, "t": {"0": "េ", "1": "ឬ"}, "4": {"0": "ោ", "1": "៤"}, ",": {"0": "វ", "1": "ឍ"}, "'": {"0": "គ", "2": "៘", "1": "\""}, "b": {"0": "ែ", "2": "ឫ", "1": "+"}, "z": {"0": "អ", "1": "ឥ"}, "x": {"0": "ូ", "1": "៌"}, "2": {"0": "ះ", "1": "២"}, "y": {"0": "ណ", "1": ","}, "3": {"0": "ួ", "1": "៣"}, "[": {"0": "ខ", "1": "("}, "/": {"0": "ថ", "1": "?"}, "8": {"0": "ញ", "1": "៨"}, "9": {"0": "ហ", "1": "៩"}, "5": {"0": "ៅ", "1": "៥"}, "q": {"0": "។", "2": "ឮ", "1": "!"}, "7": {"0": "៉", "1": "៧"}, "1": {"0": "័", "1": "១"}, "0": {"0": "ឆ", "1": "០"}, "6": {"0": "៊", "1": "៦"}, "-": {"0": "ឡ", "1": "-"}, "]": {"0": "ឈ", "1": ")"}, "`": {"0": "៖", "1": "/"}, "=": {"0": "ឲ", "1": "%"}, "\\": {"0": "ឯ", "1": ":"}}, "nida": {"j": {"0": "្", "1": "ញ"}, "a": {"0": "ា", "1": "ាំ"}, "n": {"0": "ន", "1": "ណ"}, "r": {"0": "រ", "1": "ឬ", "2": "ឫ"}, "k": {"0": "ក", "1": "គ"}, "b": {"0": "ប", "1": "ព"}, "m": {"0": "ម", "1": "ំ"}, "s": {"0": "ស", "1": "ៃ"}, "g": {"0": "ង", "1": "អ"}, "t": {"0": "ត", "1": "ទ"}, "l": {"0": "ល", "1": "ឡ"}, "i": {"0": "ិ", "1": "ី"}, "'": {"0": "់", "1": "៉", "2": "៘"}, "u": {"0": "ុ", "1": "ូ"}, "y": {"0": "យ", "1": "ួ", "2": "ឦ"}, "d": {"0": "ដ", "1": "ឌ"}, "c": {"1": "ជ", "0": "ច"}, "e": {"0": "េ", "1": "ែ", "2": "ឯ"}, "o": {"0": "ោ", "1": "ៅ", "2": "ឱ"}, "v": {"0": "វ", "1": "េះ"}, ";": {"0": "ើ", "1": "ៈ", "2": "៖"}, "h": {"1": "ះ", "0": "ហ"}, "x": {"0": "ខ", "1": "ឃ"}, "f": {"0": "ថ", "1": "ធ"}, "p": {"1": "ភ", "0": "ផ"}, "w": {"0": "ឹ", "1": "ឺ"}, ".": {"0": "។", "1": "៕"}, "7": {"1": "័", "0": "៧"}, "q": {"0": "ឆ", "1": "ឈ"}, "z": {"0": "ឋ", "1": "ឍ"}, "[": {"0": "ៀ", "1": "ឿ"}, "/": {"0": "៊"}, "6": {"1": "៍", "0": "៦"}, "8": {"1": "៏", "0": "៨"}, "=": {"0": "ឲ"}, "]": {"1": "ឧ", "0": "ឪ"}, "-": {"1": "៌", "0": "ឥ"}, "2": {"1": "ៗ", "0": "២"}, "\\": {"0": "ឮ", "1": "ឭ"}, "0": {"0": "០"}, "1": {"0": "១"}, "3": {"0": "៣"}, "4": {"0": "៤"}, "5": {"0": "៥"}, "9": {"0": "៩"}, ",": {"0": "ុំ", "1": "ុះ"}}, "m_new": {"cost": 2.3025520893897635, "effort": 2.0750862398635794, "home": 0.5596805233648044, "top": 0.19487455660732336, "bottom": 0.16417588057056376, "num": 0.08126903945730836, "base": 0.9267840787920532, "shift": 0.07307980325660793, "altgr": 0.00013611795133904405, "sfb": 0.01929094348048117, "alt": 0.7174790913289721, "left": 0.49880449838326946, "fingers": [0.06626340646084736, 0.08256320153603404, 0.1357977178410841, 0.21418017254530394, 0.18693537860842965, 0.1229338313157581, 0.0984549511937271, 0.09287134049881561]}, "m_nida": {"cost": 3.442730910505782, "effort": 2.633007800810567, "home": 0.44517661980826606, "top": 0.28128305816568716, "bottom": 0.25106188109285127, "num": 0.022478440933195537, "base": 0.7822975042399142, "shift": 0.21475864586449964, "altgr": 0.0029438498955861436, "sfb": 0.13393578596703634, "alt": 0.529839214082529, "left": 0.47636893632034644, "fingers": [0.09362874416267467, 0.058950135354622554, 0.08115403309826802, 0.2426360237047812, 0.3016837579547297, 0.10263596806233694, 0.05685896958304129, 0.06245236807954563]}, "nidap": {"1": {"0": "១"}, "2": {"0": "២", "1": "ៗ"}, "3": {"0": "៣"}, "4": {"0": "៤", "1": "៛"}, "5": {"0": "៥"}, "6": {"0": "៦", "1": "៍"}, "7": {"0": "៧", "1": "័"}, "8": {"0": "៨", "1": "៏"}, "9": {"0": "៩"}, "0": {"0": "០"}, "-": {"0": "ឥ", "1": "៌"}, "=": {"0": "ឲ"}, "q": {"0": "ឆ", "1": "ឈ", "2": "ៜ"}, "w": {"0": "ឹ", "1": "ឺ", "2": "៝"}, "n": {"0": "េ", "1": "ែ", "2": "ឯ"}, "r": {"0": "រ", "1": "ឬ", "2": "ឫ"}, "t": {"0": "ត", "1": "ទ", "2": "ឨ"}, "y": {"0": "យ", "1": "ួ", "2": "ឦ"}, "u": {"0": "ុ", "1": "ូ"}, "i": {"0": "ិ", "1": "ី"}, "o": {"0": "ោ", "1": "ៅ", "2": "ឱ"}, "p": {"0": "ផ", "1": "ភ", "2": "ឰ"}, "[": {"0": "ៀ", "1": "ឿ", "2": "ឩ"}, "]": {"0": "ឪ", "1": "ឧ", "2": "ឳ"}, "\\": {"0": "ឮ", "1": "ឭ"}, "m": {"0": "ា", "1": "ាំ"}, "s": {"0": "ស", "1": "ៃ"}, "e": {"0": "ដ", "1": "ឌ"}, "b": {"0": "ថ", "1": "ធ"}, "g": {"0": "ង", "1": "អ"}, "h": {"0": "ហ", "1": "ះ"}, "j": {"0": "្", "1": "ញ"}, "k": {"0": "ក", "1": "គ"}, "a": {"0": "ល", "1": "ឡ"}, ";": {"0": "ើ", "1": "ៈ", "2": "៖"}, "'": {"0": "់", "1": "៉", "2": "៘"}, "z": {"0": "ឋ", "1": "ឍ"}, "x": {"0": "ខ", "1": "ឃ"}, "c": {"0": "ច", "1": "ជ"}, "v": {"0": "វ", "1": "េះ"}, "d": {"0": "ប", "1": "ព"}, "f": {"0": "ន", "1": "ណ"}, "l": {"0": "ម", "1": "ំ"}, ",": {"0": "ុំ", "1": "ុះ"}, ".": {"0": "។", "1": "៕"}, "/": {"0": "៊"}}, "m_nidap": {"cost": 2.917050135914268, "effort": 2.487594077712542, "home": 0.5120353327077074, "top": 0.2719633637065904, "bottom": 0.19352286265250673, "num": 0.022478440933195537, "base": 0.7822975042399142, "shift": 0.21475864586449964, "altgr": 0.0029438498955861436, "sfb": 0.06596199301662925, "alt": 0.6486411663126341, "left": 0.467272964043272, "fingers": [0.04045406702058757, 0.058950135354622554, 0.11317684405937338, 0.2546919176086885, 0.2883959793113266, 0.10263596806233694, 0.07924272050351891, 0.06245236807954563]}, "moves": [["e", "n", 0], ["a", "m", 0], ["d", "e", 0], ["f", "b", 0], ["l", "a", 0], ["b", "d", 0], ["n", "f", 0], ["m", "l", 0]], "trade": [{"b": 2, "gain": 0.1669893572313939, "cost": 3.2523411826007775}, {"b": 4, "gain": 0.2231009043454952, "cost": 3.188366673299689}, {"b": 6, "gain": 0.33705161028193453, "cost": 3.0584479511876}, {"b": 8, "gain": 0.4610705400122104, "cost": 2.917050135914268}, {"b": 12, "gain": 0.5237231895712915, "cost": 2.845617913526873}, {"b": 16, "gain": 0.6427532552846329, "cost": 2.709908056327558}, {"b": 20, "gain": 0.7005014955349433, "cost": 2.644067502590865}], "nida_cost": 3.442730910505782}</script>
 <script>
 {
-const D=JSON.parse(document.getElementById('data').textContent);
 const ROWS=[
  [['`'],['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['9'],['0'],['-'],['='],['⌫',2,'fn']],
  [['⇥',1.5,'fn'],['q'],['w'],['e'],['r'],['t'],['y'],['u'],['i'],['o'],['p'],['['],[']'],['\\',1.5]],
  [['⇪',1.75,'fn'],['a'],['s'],['d'],['f'],['g'],['h'],['j'],['k'],['l'],[';'],["'"],['⏎',2.25,'fn']],
  [['⇧',2.25,'sh'],['z'],['x'],['c'],['v'],['b'],['n'],['m'],[','],['.'],['/'],['⇧',2.75,'sh']],
  [['⌃',1.5,'fn'],['⌥',1.5,'opt'],[' ',9,'sp'],['⌥',1.5,'opt'],['⌃',1.5,'fn']]];
-const KD='០១២៣៤៥៦៧៨៩',DIG={};'0123456789'.split('').forEach((d,i)=>DIG[d]=KD[i]);
-const NUM={new:{0:{},1:{},2:{}},
- nida:{0:Object.assign({'`':'«'},DIG),1:{'`':'»','1':'!','3':'"','5':'%','9':'(','0':')','=':'='},2:{}}};
-NUM.nidap=NUM.nida;
-const cp=c=>c.codePointAt(0);
-function cls(c){if(!c)return'';const p=cp(c);if(p>=0x1780&&p<=0x17A2)return'con';if(p>=0x17A3&&p<=0x17B5)return'ind';if(p>=0x17B6&&p<=0x17C5)return'vow';if(p>=0x17C6&&p<=0x17D3||p===0x17DD)return'sig';if(p>=0x1780&&p<=0x17FF)return'pun';return'';}
-const show=c=>{const k=cls(c);return(k==='vow'||k==='sig')?'◌'+c:c;};
-function ch(key,layer,lay){const m=D[lay][key];if(m&&m[layer]!=null)return m[layer];const n=NUM[lay][layer][key];if(n!=null)return n;return'';}
-function build(el,live){
- el.innerHTML=ROWS.map(r=>'<div class="row">'+r.map(([k,w,t])=>{const tag=live?'button':'div';const fn=t==='fn'||t==='sh'||t==='opt';
-  const attrs=`class="k${(w||1)>1?' w':''}${fn?' fn':''}${live&&(t==='sh'||t==='opt')?' tog':''}" style="flex-grow:${w||1}" data-k="${k}" data-t="${t||''}"${live?(fn&&t==='fn'?' tabindex="-1" aria-hidden="true"':''):''}`;
-  return `<${tag} ${attrs}>${fn?k:''}</${tag}>`;}).join('')+'</div>').join('');
- return [...el.querySelectorAll('.k')];
-}
-function paint(keys,{lay='new',layer=0,mode='plain'}={}){
- keys.forEach(el=>{const t=el.dataset.t;if(t)return;const k=el.dataset.k;const c=ch(k,layer,lay);
-  const o=ch(k,layer?0:1,lay);el.innerHTML='';const mm=document.createElement('span');mm.textContent=c?show(c):'';el.append(mm);if(o){const h=document.createElement('span');h.className='h';h.textContent=show(o);el.append(h);}const o2=layer!==2?ch(k,2,lay):'';if(o2){const h=document.createElement('span');h.className='h r';h.textContent=show(o2);el.append(h);}const kc=cls(c);
-  el.classList.toggle('v',mode==='class'&&(kc==='vow'||kc==='sig'||kc==='ind'));
-  el.classList.toggle('dim',!kc);
-  if(el.tagName==='BUTTON')el.setAttribute('aria-label',c?c:'empty');});
-}
-const k1=build(document.getElementById('kb1'),false);paint(k1);
-const k2=build(document.getElementById('kb2'),false);paint(k2,{mode:'class'});
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const k4=build(document.getElementById('kb4'),false);paint(k4,{lay:'nidap'});
-const MV=new Set(D.moves.map(x=>x[1]));k4.forEach(e=>{if(!e.dataset.t&&MV.has(e.dataset.k))e.classList.add('v');});
-document.getElementById('npc').textContent=Math.round((1-D.m_nidap.cost/D.nida_cost)*100)+'%';
-document.getElementById('mv').innerHTML=D.moves.map(([o,d])=>{const c=D.nida[o]||{};return `<span><b class="kh">${esc([c[0],c[1]].filter(Boolean).map(show).join(' '))}</b>${esc(o)} → ${esc(d)}</span>`;}).join('');
-const TR=[...D.trade.map(t=>[t.b+' keys',t.gain,t.b===8]),['Full redesign',1,false]];
-document.getElementById('tc').innerHTML='<h3>Each extra key buys less</h3><p>Share of the full redesign\'s improvement, by number of NiDA keys moved. NiDA+ stops at eight.</p>'+TR.map(([l,g,on])=>`<div class="tr${on?' on':''}"><span>${l}</span><div><div class="bar" style="width:${(g*100).toFixed(1)}%"></div></div><span class="val">${Math.round(g*100)}%</span></div>`).join('');
-// stats
-const A=D.m_new,N=D.m_nida,pc=(x,d=0)=>(x*100).toFixed(d)+'%';
-document.getElementById('bigN').textContent='−'+Math.round((1-A.cost/N.cost)*100)+'%';
-document.getElementById('bigL').textContent=`typing cost per character: ${A.cost.toFixed(2)}, down from ${N.cost.toFixed(2)} on NiDA`;
-const S=[[pc(A.shift),'of keystrokes need Shift.',`NiDA: ${pc(N.shift+N.altgr)}, counting AltGr`],[pc(A.home),'of keystrokes stay on the home row.',`NiDA: ${pc(N.home)}`],[pc(A.sfb,1),'of letter pairs use the same finger twice.',`NiDA: ${pc(N.sfb,1)}`],[pc(A.alt),'of letter pairs switch hands.',`NiDA: ${pc(N.alt)}`]];
-document.getElementById('stats').innerHTML=S.map(([a,b,c])=>`<div><b>${a}</b><p>${b} <em>${c}</em></p></div>`).join('');
-// live
-const kb3=document.getElementById('kb3');const k3=build(kb3,true);
-const st={lay:'new',layer:0,sticky:false};
-const togs=k3.filter(e=>e.dataset.t==='sh'||e.dataset.t==='opt');
-function repaint(){paint(k3,{lay:st.lay,layer:st.layer});togs.forEach(e=>e.classList.toggle('on',(e.dataset.t==='sh'&&st.layer===1)||(e.dataset.t==='opt'&&st.layer===2)));}
-repaint();
-const ta=document.getElementById('ta');
-const ins=t=>ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,'end');
-function flash(k){const el=k3.find(e=>e.dataset.k===k&&!e.dataset.t)||k3.find(e=>e.dataset.k===k);if(!el)return;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),140);}
-kb3.addEventListener('click',e=>{const el=e.target.closest('.k');if(!el)return;const t=el.dataset.t;
- if(t==='sh'||t==='opt'){const L=t==='sh'?1:2;st.layer=st.layer===L?0:L;st.sticky=st.layer!==0;repaint();return;}
- if(t==='fn')return;
- const c=t==='sp'?' ':ch(el.dataset.k,st.layer,st.lay);if(c)ins(c);flash(el.dataset.k);
- if(st.sticky){st.layer=0;st.sticky=false;repaint();}});
+const NIDA_EXTRA={base:{'`':'«'},shift:{'`':'»','1':'!','3':'"','5':'%','9':'(','0':')','=':'='}};
+const L={};const st={lay:'speedy',layer:0,sticky:false};
+const NAMES=['base','shift','option'];
+const cls=c=>{if(!c)return'';const p=c.codePointAt(0);if(p>=0x17B6&&p<=0x17D3)return'mark';return'';};
+const show=c=>c?(cls(c)?'◌'+c:c):'';
+const ch=(k,l)=>(L[st.lay]?.[k]||{})[NAMES[l]]||'';
+const kb=document.getElementById('kb'),ta=document.getElementById('ta');
+kb.innerHTML=ROWS.map(r=>'<div class="row">'+r.map(([k,w,t])=>{const fn=t==='fn'||t==='sh'||t==='opt';return `<button class="k${(w||1)>1?' w':''}${fn?' fn':''}${t==='sh'||t==='opt'?' tog':''}" style="flex-grow:${w||1}" data-k="${k}" data-t="${t||''}"${t==='fn'?' tabindex="-1"':''}>${fn?k:''}</button>`}).join('')+'</div>').join('');
+const keys=[...kb.querySelectorAll('.k')];
+function paint(){keys.forEach(el=>{const t=el.dataset.t;
+ if(t==='sh')el.classList.toggle('on',st.layer===1);if(t==='opt')el.classList.toggle('on',st.layer===2);if(t)return;
+ const k=el.dataset.k;el.textContent='';const m=document.createElement('span');m.textContent=show(ch(k,st.layer));el.append(m);
+ if(st.layer===0){const s=ch(k,1),o=ch(k,2);if(s){const h=document.createElement('span');h.className='h';h.textContent=show(s);el.append(h);}if(o){const h=document.createElement('span');h.className='r';h.textContent=show(o);el.append(h);}}});}
+const ins=t=>{ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,'end');};
+const flash=k=>{const el=keys.find(e=>e.dataset.k===k&&!e.dataset.t)||keys.find(e=>e.dataset.k===k);if(!el)return;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),130);};
+kb.addEventListener('click',e=>{const el=e.target.closest('.k');if(!el)return;const t=el.dataset.t;
+ if(t==='sh'||t==='opt'){const l=t==='sh'?1:2;st.layer=st.layer===l?0:l;st.sticky=st.layer!==0;paint();return;}
+ if(t==='fn')return;const c=t==='sp'?' ':ch(el.dataset.k,st.layer);if(c)ins(c);flash(el.dataset.k);
+ if(st.sticky){st.layer=0;st.sticky=false;paint();}});
 const CODE={Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Space:' '};
 const codeKey=c=>c.startsWith('Key')?c.slice(3).toLowerCase():c.startsWith('Digit')?c.slice(5):CODE[c];
-function modLayer(e){const L=e.altKey?2:e.shiftKey?1:0;if(L!==st.layer&&!st.sticky){st.layer=L;repaint();}}
-ta.addEventListener('keydown',e=>{if(e.key==='Shift'||e.key==='Alt'){modLayer(e);return;}
- if(e.metaKey||(e.ctrlKey&&!e.altKey))return;const k=codeKey(e.code);if(k==null)return;
- if(k===' '){flash(' ');return;}
- const L=e.altKey?2:e.shiftKey?1:0;const c=ch(k,L,st.lay);e.preventDefault();if(c)ins(c);flash(k);});
-ta.addEventListener('keyup',modLayer);
-ta.addEventListener('blur',()=>{if(!st.sticky&&st.layer){st.layer=0;repaint();}});
-document.querySelectorAll('[data-lay]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.lay=b.dataset.lay;repaint();}));
-document.getElementById('clr').onclick=()=>{ta.value='';ta.focus();};
-document.getElementById('cp').onclick=async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(ta.value);m.textContent='Copied.';}catch(e){ta.select();m.textContent='Select the text and copy it manually.';}};
+const mod=e=>{const l=e.altKey?2:e.shiftKey?1:0;if(!st.sticky&&l!==st.layer){st.layer=l;paint();}};
+ta.addEventListener('keydown',e=>{if(e.key==='Shift'||e.key==='Alt'){mod(e);return;}
+ if(e.metaKey||(e.ctrlKey&&!e.altKey))return;const k=codeKey(e.code);if(k==null)return;if(k===' '){flash(' ');return;}
+ const c=ch(k,e.altKey?2:e.shiftKey?1:0);e.preventDefault();if(c)ins(c);flash(k);});
+ta.addEventListener('keyup',mod);
+ta.addEventListener('blur',()=>{if(!st.sticky&&st.layer){st.layer=0;paint();}});
+document.querySelectorAll('[data-lay]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.lay=b.dataset.lay;paint();ta.focus();});
+Promise.all([fetch('layouts/speedy.json').then(r=>r.json()),fetch('layouts/nida-plus.json').then(r=>r.json())]).then(([s,n])=>{
+ for(const[l,m]of Object.entries(NIDA_EXTRA))for(const[k,c]of Object.entries(m)){n[k]=n[k]||{};if(!n[k][l])n[k][l]=c;}
+ L.speedy=s;L.nidaplus=n;paint();}).catch(()=>{kb.insertAdjacentHTML('beforebegin','<p class="hint">The keyboard could not load.</p>');});
 }
 </script>
-
 </body>
 </html>
