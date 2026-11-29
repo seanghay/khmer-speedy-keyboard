@@ -1,5 +1,10 @@
 # Khmer Speedy Keyboard
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/speedy-dark.png">
+  <img alt="Khmer Speedy Keyboard layout" src="images/speedy-light.png">
+</picture>
+
 Yet another controversial keyboard layout for Khmer.
 
 It was built from 2.65 billion characters of Khmer text. Common characters go on easy keys, and Shift is kept for rare ones.
@@ -12,6 +17,11 @@ It was built from 2.65 billion characters of Khmer text. Common characters go on
 
 - **Speedy**: the full layout. Vowels and coeng sit under the left hand and consonants under the right.
 - **NiDA+**: NiDA with 8 keys moved, for people who don't want to relearn everything.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/nida-plus-dark.png">
+  <img alt="NiDA+ layout" src="images/nida-plus-light.png">
+</picture>
 
 Open `index.html` to see the layouts and try typing.
 
@@ -26,6 +36,7 @@ Hold Shift for the second layer. Option is used only for six very rare letters: 
 ## Files
 
 - `layouts/` — the layouts as JSON
+- `images/` — the pictures in this README
 - `macos/` — macOS keyboard files
 - `data/counts.npz` — how often each character and character pair appears
 - `scripts/count.py` — counts characters in a text file
