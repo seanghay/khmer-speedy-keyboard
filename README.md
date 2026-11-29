@@ -47,18 +47,11 @@ Hold Shift for the second layer. AltGr is used only for the six rare letters.
 
 ## How it was made
 
-1. **Count.** Every character and every pair of characters in 2.65 billion characters of Khmer text was counted. Coeng ្ is the most common character (8.8%), then ា (8.4%).
-2. **Score.** A layout gets a score for how much effort the whole text takes to type on it:
-   - Each key has a cost. The home row under the index fingers is cheapest (1.0), and the far corners cost the most (up to 5.5).
-   - Shift adds 3. Option adds 5.
-   - Typing two keys in a row with the same finger adds 3, more if the finger jumps rows.
-   - Two keys with the same hand add 0.5. Switching hands adds nothing.
-3. **Search.** Start from a random layout. Swap two characters and score it again. Keep the swap if the score goes down. Early on, also keep some swaps that make it worse, so the search doesn't get stuck. Accept fewer of those over time. This is called simulated annealing. Each run makes 400,000 swaps, and 14 runs were made. The best one won.
-4. **Tidy.** The six rarest letters moved to Option, and the free Shift keys got common punctuation.
+1. Count how often each character and pair of characters appears in 2.65 billion characters of Khmer text.
+2. Give every key a cost. Home row is cheap, far keys and Shift cost more, and using the same finger twice in a row costs extra.
+3. Start from a random layout and keep swapping characters, keeping swaps that lower the total cost (simulated annealing).
 
-**NiDA+** uses the same score, but starts from NiDA and may only swap whole keys, with at most 8 keys moved.
-
-The key costs are reasonable guesses, not measured on real Khmer typists.
+NiDA+ does the same, but starts from NiDA and moves only 8 keys.
 
 ## Rebuild
 
