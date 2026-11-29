@@ -33,17 +33,29 @@ Open `index.html` to see the layouts and try typing.
 
 Hold Shift for the second layer. Option is used only for six very rare letters: ឮ ឪ ឭ ៘ ឫ ឦ.
 
+## Install on Windows
+
+1. Install [Microsoft Keyboard Layout Creator 1.4](https://www.microsoft.com/en-us/download/details.aspx?id=102134).
+2. Open a file from `windows/` in it.
+3. Choose Project → Build DLL and Setup Package.
+4. Run the `setup.exe` it makes.
+5. Go to Settings → Time & language → Language & region → Khmer → Language options, and add the keyboard.
+
+Hold Shift for the second layer. AltGr is used only for the six rare letters.
+
 ## Files
 
 - `layouts/` — the layouts as JSON
 - `images/` — the pictures in this README
 - `macos/` — macOS keyboard files
+- `windows/` — Windows keyboard files
 - `data/counts.npz` — how often each character and character pair appears
 - `scripts/count.py` — counts characters in a text file
 - `scripts/model.py` — scores how hard a layout is to type
 - `scripts/optimize.py` — finds the Speedy layout
 - `scripts/nida_plus.py` — finds the NiDA+ layout
 - `scripts/keylayout.py` — makes the macOS files
+- `scripts/klc.py` — makes the Windows files
 
 ## Rebuild
 
@@ -53,6 +65,7 @@ python scripts/count.py train.txt data/counts.npz   # optional, counts are inclu
 python scripts/optimize.py
 python scripts/nida_plus.py
 python scripts/keylayout.py
+python scripts/klc.py
 ```
 
 ## How it works
