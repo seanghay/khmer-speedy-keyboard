@@ -45,21 +45,6 @@ Hold Shift for the second layer. Option is used only for six very rare letters: 
 
 Hold Shift for the second layer. AltGr is used only for the six rare letters.
 
-## Files
-
-- `layouts/` — the layouts as JSON (`others/` holds layouts by other people)
-- `images/` — the pictures in this README
-- `macos/` — macOS keyboard files
-- `windows/` — Windows keyboard files
-- `data/counts.npz` — how often each character and character pair appears
-- `scripts/count.py` — counts characters in a text file
-- `scripts/model.py` — scores how hard a layout is to type
-- `scripts/optimize.py` — finds the Speedy layout
-- `scripts/nida_plus.py` — finds the NiDA+ layout
-- `scripts/keylayout.py` — makes the macOS files
-- `scripts/klc.py` — makes the Windows files
-- `scripts/compare.py` — prints the comparison table
-
 ## Rebuild
 
 ```sh
