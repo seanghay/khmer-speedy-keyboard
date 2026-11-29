@@ -9,14 +9,16 @@ Yet another controversial keyboard layout for Khmer.
 
 It was built from 2.65 billion characters of Khmer text. Common characters go on easy keys, and Shift is kept for rare ones.
 
-|                         | NiDA  | Speedy  | NiDA+ |
-| ----------------------- | ----- | ------- | ----- |
-| Effort                  | –     | 33% less | 15% less |
-| Keystrokes using Shift  | 21.5% | 7.3%    | 21.5% |
-| Same finger twice       | 13.4% | 1.9%    | 6.6%  |
+|                        | NiDA  | NiDA+    | [Khmerism](https://mcdurdin.github.io/keymanweb-hello-world/) | Speedy   |
+| ---------------------- | ----- | -------- | -------- | -------- |
+| Effort                 | –     | 15% less | 20% less | 33% less |
+| Keystrokes using Shift | 21.5% | 21.5%    | 7.7%     | 7.3%     |
+| Home row               | 44.5% | 51.2%    | 38.4%    | 56.0%    |
+| Same finger twice      | 13.4% | 6.6%     | 5.0%     | 1.9%     |
 
 - **Speedy**: the full layout. Vowels and coeng sit under the left hand and consonants under the right.
 - **NiDA+**: NiDA with 8 keys moved, for people who don't want to relearn everything.
+- **Khmerism**: another layout by Lyheng, shown for comparison. It also uses little Shift, but puts common letters on the number row.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/nida-plus-dark.png">
@@ -45,7 +47,7 @@ Hold Shift for the second layer. AltGr is used only for the six rare letters.
 
 ## Files
 
-- `layouts/` — the layouts as JSON
+- `layouts/` — the layouts as JSON (`others/` holds layouts by other people)
 - `images/` — the pictures in this README
 - `macos/` — macOS keyboard files
 - `windows/` — Windows keyboard files
@@ -56,6 +58,7 @@ Hold Shift for the second layer. AltGr is used only for the six rare letters.
 - `scripts/nida_plus.py` — finds the NiDA+ layout
 - `scripts/keylayout.py` — makes the macOS files
 - `scripts/klc.py` — makes the Windows files
+- `scripts/compare.py` — prints the comparison table
 
 ## Rebuild
 
@@ -66,6 +69,7 @@ python scripts/optimize.py
 python scripts/nida_plus.py
 python scripts/keylayout.py
 python scripts/klc.py
+python scripts/compare.py
 ```
 
 ## How it works
