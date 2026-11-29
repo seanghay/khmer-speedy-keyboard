@@ -1,0 +1,51 @@
+# Khmer Speedy Keyboard
+
+Yet another controversial keyboard layout for Khmer.
+
+It was built from 2.65 billion characters of Khmer text. Common characters go on easy keys, and Shift is kept for rare ones.
+
+|                         | NiDA  | Speedy  | NiDA+ |
+| ----------------------- | ----- | ------- | ----- |
+| Effort                  | –     | 33% less | 15% less |
+| Keystrokes using Shift  | 21.5% | 7.3%    | 21.5% |
+| Same finger twice       | 13.4% | 1.9%    | 6.6%  |
+
+- **Speedy**: the full layout. Vowels and coeng sit under the left hand and consonants under the right.
+- **NiDA+**: NiDA with 8 keys moved, for people who don't want to relearn everything.
+
+Open `index.html` to see the layouts and try typing.
+
+## Install on macOS
+
+1. Copy the files in `macos/` to `~/Library/Keyboard Layouts/`.
+2. Log out and back in.
+3. Go to System Settings → Keyboard → Input Sources, click +, and find **Khmer Speedy Keyboard** or **Khmer Speedy NiDA+**. They may be listed under Others.
+
+Hold Shift for the second layer. Option is used only for six very rare letters: ឮ ឪ ឭ ៘ ឫ ឦ.
+
+## Files
+
+- `layouts/` — the layouts as JSON
+- `macos/` — macOS keyboard files
+- `data/counts.npz` — how often each character and character pair appears
+- `scripts/count.py` — counts characters in a text file
+- `scripts/model.py` — scores how hard a layout is to type
+- `scripts/optimize.py` — finds the Speedy layout
+- `scripts/nida_plus.py` — finds the NiDA+ layout
+- `scripts/keylayout.py` — makes the macOS files
+
+## Rebuild
+
+```sh
+pip install numpy
+python scripts/count.py train.txt data/counts.npz   # optional, counts are included
+python scripts/optimize.py
+python scripts/nida_plus.py
+python scripts/keylayout.py
+```
+
+## How it works
+
+Each key has an effort score: home-row keys are easiest, and Shift adds extra. Typing two characters in a row with the same finger costs extra, and switching hands costs nothing. The search starts from a random layout and keeps swapping characters, keeping swaps that lower the total effort for the whole text.
+
+The effort scores are educated guesses, not measured on real Khmer typists.
